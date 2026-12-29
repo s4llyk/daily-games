@@ -1,0 +1,44 @@
+{
+  "name": "Daily Games",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": ["storage","tabs","alarms", "scripting", "webNavigation"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "assets/icon.png"
+  },
+  "commands": {
+    "next-site": {
+        "suggested_key": {
+            "default": "Alt+Shift+N",
+            "mac": "Alt+Shift+N"
+        },
+        "description": "Move to next website"
+    },
+    "end-game": {
+        "suggested_key": {
+            "default": "Alt+Shift+E",
+            "mac": "Alt+Shift+E"
+        },
+        "description": "End game"
+    }
+  },
+  "web_accessible_resources": [
+    {
+        "resources": [
+            "hud.css",
+            "assets/stardew-remove.png",
+            "assets/stardew-next.png",
+            "assets/stardew-tracker.png",
+            "assets/stardew-check.png",
+            "assets/stardew-menu.png",
+            "assets/hud-bg.png"
+        ],
+        "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}

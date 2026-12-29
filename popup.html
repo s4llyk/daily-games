@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hubballi&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=Playpen+Sans:wght@100..800&family=UnifrakturMaguntia&family=VT323&display=swap" rel="stylesheet">
+</head>
+
+<body data-theme="arcade">
+  <div class="exit">
+    <button id="endBtn" type="button">X</button>
+  </div>
+  <div class="header-text">
+    <h1>Daily<br>Games</h1>
+  </div>
+  <div class="subheader-info">
+    <div id="streakDisplay" class="streak-display">0 Day Streak</div>
+    
+    <div id="timeDisplays">
+      <div id="lastTimeDisplay">Last Time: --:--.-</div>
+      <div id="bestTimeDisplay">Best Record: --:--.-</div>
+  </div>
+</div>
+  <div class="menu">
+    <button id="infoBtn" type="button">i</button> 
+      <div id="howToPlayModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="How to Play">
+        <div class="modal-image-wrap">
+          <button type="button" id="closeHowToPlayBtn" class="modal-close" aria-label="Close">X</button>
+          <img src="assets/info-popup.png" alt="How to Play" class="how-to-img" />
+        </div>
+      </div>
+      <div id="completionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Run Complete">
+  <div class="modal-image-wrap">
+    <button type="button" id="closeCompletionBtn" class="modal-close" aria-label="Close">X</button>
+    <img src="assets/complete-modal.png" alt="Run Complete" class="modal-img" />
+  </div>
+</div>
+    <button id="playBtn" type="button">PLAY</button>
+    <div class="image-toggle">
+    <input type="checkbox" id="timedModeToggle" />
+    <label for="timedModeToggle" class="toggle-label">
+      <img class="timed" src="assets/timed.png">
+      <img class="untimed" src="assets/not-timed.png">
+    </label>
+  </div>
+  </div>
+  <div class="url-form">
+    <p class="form-text">Add URL:</p>
+  <form id="addForm" class="row">
+    <input id="urlInput" type="text" placeholder="https://example.com" required />
+    <button type="submit" id="addBtn">+</button>
+  </form>
+  </div>
+
+  <ul id="urlList"></ul>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+.instrument-serif-regular {
+  font-family: "Instrument Serif", serif;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.instrument-serif-regular-italic {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+
+.instrument-sans-is {
+  font-family: "Instrument Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+
+.hubballi-regular {
+  font-family: "Hubballi", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.bar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  width: 145px;
+  padding: 2px;
+  border-radius: 36px;
+  border: 2px solid #b9d3ff;
+  background: linear-gradient(#639cff79, #a5c2f822);
+  color: #f8fafc;
+  font: 600 12px/1 system-ui, sans-serif;
+  text-transform: uppercase;
+  box-shadow: 2px 4px 4px #2d445a;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.bar:active {
+  cursor: grabbing;
+}
+
+#statusPill {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-height: 65px;
+  padding: 18px 14px 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  color: #e4edfe;
+  text-shadow: #406196c0;
+  font-family: "Hubballi", sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  margin-top: -8px;
+  padding: 5px;
+}
+
+#nextHudBtn,
+#endHudBtn {
+  box-sizing: border-box;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 115px;
+  height: 40px;
+  min-width: 50px;
+  padding: 8px;
+  border: none;
+  border-radius: 20px;
+  background-color: #ffffff86;
+  opacity: 70%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  font-size: 24px;
+  font-family: "Hubballi", sans-serif;
+  color: #406196;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+#nextHudBtn:hover,
+#endHudBtn:hover {
+  transform: scale(0.95);
+}
+
+#endHudBtn {
+  color: #965e5e;
+}
+
+#endHudBtn.is-last {
+  color: #526f60;
+}
+
+.stopwatch {
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border-radius: 36px;
+  border: 2px solid #b9d3ff;
+  background: linear-gradient(#639cff79, #a5c2f822);
+  color: #ffffff;
+  opacity: 80%;
+  text-align: center;
+  min-width: 100px;
+  font-family: "Hubballi", sans-serif;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  text-shadow: 2px 4px 2px #406196c0;
+  box-shadow: 0 6px 18px #406196c0;
+}

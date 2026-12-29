@@ -1,0 +1,892 @@
+/*
+.vt323-regular {
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.playpen-sans-Playpen {
+  font-family: "Playpen Sans", cursive;
+  font-optical-sizing: auto;
+  font-weight: 100;
+  font-style: normal;
+}
+
+
+
+body {
+  width: 320px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  background: transparent url("assets/sky-bg.png") no-repeat center / contain;
+  background-size: cover;
+  background-attachment: fixed;
+  font-family: "Playpen Sans", cursive;
+}
+
+.exit {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  margin: 10px;
+}
+
+#endBtn {
+  width: 50px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent url("assets/exit-button.png") no-repeat center / contain;
+  cursor: pointer;
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 340px;
+  height: 150px;
+  margin: 0;
+  padding: 0;
+  background: transparent url("assets/header-bg.png") no-repeat center / contain;
+  text-align: center;
+}
+
+.header-text h1 {
+  margin: 0;
+  padding-top: 0px;
+  color: #e47b3f;
+  font-family: "VT323", system-ui, monospace;
+  font-size: 80px;
+  line-height: 60px;
+  text-align: center;
+  text-wrap: wrap;
+}
+
+.subheader-info {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  color: #fff;
+}
+
+#streakDisplay {
+  padding-left: 15px;
+  text-align: center;
+}
+
+#timeDisplays {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+}
+.row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 20px;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 320px;
+  height: 105px;
+  padding-left: 10px;
+}
+
+#playBtn {
+  width: 100px;
+  height: 100px;
+  padding: 0;
+  border: none;
+  background: transparent url("assets/stardew-play.png") no-repeat center / contain;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+#playBtn:hover {
+  transform: scale(1.04);
+}
+
+#nextBtn {
+  width: 70px;
+  height: 70px;
+  padding: 0;
+  border: none;
+  background: transparent url("assets/next-btn.png") no-repeat center / contain;
+  cursor: pointer;
+}
+
+#timedModeToggle {
+  display: none;
+}
+
+.toggle-label {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.timed {
+  display: none;
+  width: 50px;
+  height: 50px;
+}
+
+.untimed {
+  width: 50px;
+  height: 50px;
+  transition: transform 0.1s ease;
+}
+
+.untimed:hover {
+  transform: scale(1.06);
+}
+
+#timedModeToggle:checked ~ .toggle-label .untimed {
+  display: none;
+}
+
+#timedModeToggle:checked ~ .toggle-label .timed {
+  display: block;
+  transition: transform 0.1s ease;
+}
+
+#timedModeToggle:checked ~ .toggle-label .timed:hover {
+  transform: scale(1.06);
+}
+
+#infoBtn {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: none;
+  background: transparent url("assets/info-btn.png") no-repeat center / contain;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+#infoBtn:hover {
+  transform: scale(1.06);
+}
+
+.url-form {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 340px;
+  height: 140px;
+  border-radius: 12px;
+  background: transparent url("assets/stardew-url-bg.png") no-repeat center / contain;
+}
+
+#addForm {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 240px;
+  height: 60px;
+}
+
+#urlInput {
+  width: 100%;
+  height: 25px;
+  border: 1px solid #b35818;
+  border-radius: 4px;
+  background: transparent;
+  color: #b35818;
+  font-family: "Playpen Sans", cursive;
+}
+
+#urlInput::placeholder {
+  color: #b35818;
+  font-family: "Playpen Sans", cursive;
+}
+
+#urlInput:focus {
+  border-color: #b35818;
+  box-shadow: 0 0 0 2px rgba(80, 40, 12, 0.35);
+}
+
+input[type="url"] {
+  flex: 1;
+  padding: 4px;
+  border-color: #cf9e7b;
+  color: #b35818;
+  font-family: "Playpen Sans", cursive;
+  outline: none;
+  box-shadow: none;
+}
+
+input[type="url"]:focus {
+  border-color: #cf9e7b;
+  outline: none;
+  box-shadow: none;
+}
+
+#addBtn {
+  width: 60px;
+  height: 50px;
+  padding: 0;
+  border: none;
+  background: transparent url("assets/stardew-add.png") no-repeat center / contain;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+#addBtn:active {
+  transform: scale(0.9);
+}
+
+#urlList {
+  width: 320px;
+}
+
+ul {
+  max-height: 180px;
+  margin: 8px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  color: #fff;
+  font-family: "Playpen Sans", cursive;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+li.active {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+li span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nick-input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font-family: "Playpen Sans", cursive;
+  font-size: 12px;
+  outline: none;
+}
+
+.nick-input::placeholder {
+  color: #fff;
+  font-family: "Playpen Sans", cursive;
+  font-size: 12px;
+}
+
+.save-nick-btn {
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  border: none;
+  background: transparent url("assets/stardew-check.png") no-repeat center / contain;
+  cursor: pointer;
+}
+
+.item-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.edit-nick-btn {
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  border: none;
+  background: transparent url("assets/stardew-edit.png") no-repeat center / contain;
+  cursor: pointer;
+}
+
+.remove-btn {
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  border: none;
+  background: transparent url("assets/stardew-remove.png") no-repeat center / contain;
+  cursor: pointer;
+}
+
+button {
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+
+.hidden {
+  display: none !important;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: rgba(15, 23, 42, 0.78);
+}
+
+.modal-image-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.how-to-img {
+  display: block;
+  max-width: 100%;
+  max-height: 85vh;
+  height: auto;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+
+.modal-img {
+  display: block;
+  max-width: 100%;
+  max-height: 85vh;
+  height: auto;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+
+.modal-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 7px;
+  border: 2px solid #9f583c;
+  border-radius: 4px;
+  background: #e06c53;
+  color: #fff;
+  font-family: "VT323", monospace;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+  */
+
+.vt323-regular {
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.playpen-sans-Playpen {
+  font-family: "Playpen Sans", cursive;
+  font-optical-sizing: auto;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.instrument-serif-regular {
+  font-family: "Instrument Serif", serif;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.instrument-serif-regular-italic {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+
+.instrument-sans-is {
+  font-family: "Instrument Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+
+.hubballi-regular {
+  font-family: "Hubballi", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+body {
+  width: 360px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  background-image:
+   linear-gradient(#407ee9ac,#fffefe38),
+   url("assets/sky-bg.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  font-family: "Instrument Serif", serif;
+}
+
+.exit {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  margin: 10px;
+}
+
+#endBtn,
+#closeHowToPlayBtn {
+  width: 50px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  opacity: 70%;
+  border-radius: 40px;
+  font-family: "Hubballi", sans-serif;
+  font-size: 24px;
+  color: #965e5e;
+  transition: transform 0.1s ease;
+  cursor: pointer;
+  background-color: #fff;
+}
+
+#endBtn:hover,
+#closeHowToPlayBtn:hover {
+  transform: scale(1.06);
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  padding-left: 20px;
+  width: 340px;
+  height: 150px;
+  margin: 0;
+  text-align: left;
+}
+
+.header-text h1 {
+  margin: 0;
+  padding-top: 0px;
+  margin-left: -5px;
+  color: #ffffff;
+  font-family: "Instrument Serif", serif;
+  font-size: 100px;
+  line-height: 90px;
+  text-align: left;
+  text-wrap: wrap;
+  text-shadow: 0px 2px 4px #395f9db8;
+  font-weight: 100;
+}
+
+.subheader-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  font-family: "Hubballi", sans-serif;
+  font-size: 20px;
+  text-shadow: 0px 1px 4px #406196;
+  padding: 12px;
+}
+
+#streakDisplay {
+  padding: 10px;
+  padding-left: 15px;
+  margin-top: -30px;
+  text-align: center;
+  font-weight: bold;
+  font-style: italic;
+
+}
+
+#timeDisplays {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 15px;
+  margin-top: -10px;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 320px;
+  height: 105px;
+  padding-left: 20px;
+  gap: 10px;
+}
+
+#playBtn {
+  width: 120px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  border-radius: 40px;
+  opacity: 70%;
+  background-color: #FFF;
+  transition: transform 0.1s ease;
+  font-family: "Hubballi", sans-serif;
+  color: #406196;
+  font-size: 32px;
+}
+
+#playBtn:hover {
+  transform: scale(1.04);
+}
+
+#nextBtn {
+  width: 70px;
+  height: 70px;
+  padding: 0;
+  border: none;
+  background: transparent url("assets/next-btn.png") no-repeat center / contain;
+  cursor: pointer;
+}
+
+#timedModeToggle {
+  display: none;
+}
+
+.toggle-label {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.timed {
+  display: none;
+  width: 40px;
+  height: 40px;
+}
+
+.untimed {
+  width: 40px;
+  height: 40px;
+  transition: transform 0.1s ease;
+}
+
+.untimed:hover {
+  transform: scale(1.06);
+}
+
+#timedModeToggle:checked ~ .toggle-label .untimed {
+  display: none;
+}
+
+#timedModeToggle:checked ~ .toggle-label .timed {
+  display: block;
+  transition: transform 0.1s ease;
+}
+
+#timedModeToggle:checked ~ .toggle-label .timed:hover {
+  transform: scale(1.06);
+}
+
+#infoBtn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  opacity: 70%;
+  background-color: #FFF;
+  font-family: "Hubballi", sans-serif;
+  font-size: 32px;
+  color: #406196;
+  cursor: pointer;
+  border-radius: 50px;
+  transition: transform 0.1s ease;
+}
+
+#infoBtn:hover {
+  transform: scale(1.06);
+}
+
+.url-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: 320px;
+  height: 80px;
+  border-radius: 40px;
+  opacity: 70%;
+  margin-top: 0;
+  padding: 10px;
+  padding-bottom: 15px;
+  background-color:rgba(221, 233, 255, 0.29);
+}
+
+.form-text {
+  padding: 0;
+  padding-left: 10px;
+  padding-bottom: 0;
+  margin: 0 0 8px 0;
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 1.15;
+  color: #3a5991;
+}
+
+#addForm {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 20px;
+  margin: 0;
+  gap: 10px;
+  width: 280px;
+  height: 90px;
+}
+
+#urlInput {
+  width: 320px;
+  height: 25px;
+  border: 2px solid #91b0e4;
+  border-radius: 20px;
+  background-color: #ffffffd7;
+  color: #406196;
+  font-size: 16px;
+  padding-left: 10px;
+  font-family: "Hubballi", sans-serif;
+}
+
+#urlInput::placeholder {
+  color: #3c67b1;
+  font-family: "Hubballi", sans-serif;
+  font-size: 16px;
+}
+
+#urlInput:focus {
+  border-color: #3c67b1;
+  box-shadow: 0 0 0 2px rgba(80, 40, 12, 0.35);
+}
+
+input[type="url"] {
+  flex: 1;
+  padding: 4px;
+  border-color: #3c67b1;
+  color: #406196;
+  font-family: "Hubballi", sans-serif;
+  outline: none;
+  box-shadow: none;
+}
+
+input[type="url"]:focus {
+  border-color: #738cb5;
+  outline: none;
+  box-shadow: none;
+}
+
+#addBtn {
+  width: 45px;
+  height: 35px;
+  padding: 0;
+  border: none;
+  opacity: 100%;
+  border-radius: 60px;
+  cursor: pointer;
+  font-family: "Hubballi", sans-serif;
+  font-size: 36px;
+  color: #406196;
+  background-color: #fffffffa;
+  transition: transform 0.1s ease;
+  text-align: center;
+  justify-content: center;
+}
+
+#addBtn:hover {
+  transform: scale(0.9);
+}
+
+#urlList {
+  width: 330px;
+}
+
+ul {
+  max-height: 180px;
+  margin: 8px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  color: #3c67b1;
+  font-family: "Hubballi", sans-serif;
+  font-size: 36px;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px;
+  font-size: 18px;
+}
+
+li.active {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+li span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nick-input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid #3c67b1;
+  border-radius: 12px;
+  background: transparent;
+  color: #3c67b1;
+  font-family: "Hubballi", sans-serif;
+  font-size: 18px;
+  outline: none;
+}
+
+.nick-input::placeholder {
+  color: #3c67b1;
+  font-family: "Hubballi", sans-serif;
+  font-size: 18px;
+}
+
+.save-nick-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: transparent url("assets/save.png") no-repeat center / contain;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.item-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 5px;
+}
+
+.edit-nick-btn {
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: none;
+  background: transparent url("assets/edit.png") no-repeat center / contain;
+  cursor: pointer;
+}
+
+.remove-btn {
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: none;
+  background: transparent url("assets/delete.png") no-repeat center / contain;
+  cursor: pointer;
+}
+
+.save-nick-btn:hover,
+.edit-nick-btn:hover,
+.remove-btn:hover {
+  transform: scale(1.06);
+}
+
+button {
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+
+.hidden {
+  display: none !important;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: rgba(15, 23, 42, 0.78);
+}
+
+.modal-image-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.how-to-img {
+  display: block;
+  max-width: 100%;
+  max-height: 85vh;
+  height: auto;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+
+.modal-img {
+  display: block;
+  max-width: 100%;
+  max-height: 85vh;
+  height: auto;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+
+.modal-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 7px;
+  border: 2px solid #9f583c;
+  border-radius: 4px;
+  background: #e06c53;
+  color: #fff;
+  font-family: "VT323", monospace;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
